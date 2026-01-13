@@ -6,7 +6,7 @@ Crea una funzione getPost(id) che recupera l'intero post. Concatena una seconda 
 dalla chiamata https://dummyjson.com/users/{post.userId}. */
 
 
-/* const fetchRequest = fetch('https://dummyjson.com/users/2')
+/* const fetchRequest = fetch('https://dummyjson.com/post/1')
 
 console.log(fetchRequest); */
 
@@ -21,6 +21,6 @@ const getPostTitle = id => {
     return prom;
 }
 
-getPostTitle(1)
-    .then(obj => console.log(obj))
+getPostTitle(2)
+    .then(obj => console.log(obj.title))
     .catch(error => console.error(error));
