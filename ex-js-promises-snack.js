@@ -5,14 +5,22 @@ Crea una funzione getPostTitle(id) che accetta un id e restituisce una Promise c
 Crea una funzione getPost(id) che recupera l'intero post. Concatena una seconda chiamata che aggiunge una proprietà user che contiene i dati dell'autore, recuperati 
 dalla chiamata https://dummyjson.com/users/{post.userId}. */
 
-const fetchRequest = fetch('https://dummyjson.com/posts/2')
 
-console.log(fetchRequest);
+/* const fetchRequest = fetch('https://dummyjson.com/users/2')
+
+console.log(fetchRequest); */
 
 
-
-/* function getPostTitle(id){
-    return new Promise ((resolve, reject) => {
-
+const getPostTitle = id => {
+    const prom = new Promise((res, rej) => {
+        fetch(`https://dummyjson.com/post/${id}`)
+            .then(res => res.json())
+            .then(obj => res(obj))
+            .catch(rej)
     });
-} */
+    return prom;
+}
+
+getPostTitle(1)
+    .then(obj => console.log(obj))
+    .catch(error => console.error(error));
